@@ -1,0 +1,162 @@
+/* =========================
+   iOS 26 Liquid Glass Theme + Animations
+========================= */
+
+:root {
+    /* New Deep Professional Background Overlay */
+    --bg-overlay: rgba(15, 23, 42, 0.75); 
+    --glass: rgba(255, 255, 255, 0.1);
+    --glass-heavy: rgba(255, 255, 255, 0.18);
+    --border: rgba(255, 255, 255, 0.25);
+    
+    /* High Visibility Text */
+    --text: #ffffff;
+    --muted: rgba(255, 255, 255, 0.7);
+    --primary: #3b82f6; /* iOS Blue */
+    --radius: 24px;
+    --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0;
+}
+
+body {
+    font-family: ui-sans-serif, system-ui, -apple-system, "SF Pro Display", sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    
+    /* --- NEW ANIMATED BACKGROUND --- */
+    background: linear-gradient(var(--bg-overlay), var(--bg-overlay)), 
+                url('https://images.pexels.com/photos/255379/pexels-photo-255379.jpeg?cs=srgb&dl=pexels-padrinan-255379.jpg&fm=jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    animation: fadeInBackground 2s ease-in;
+}
+
+/* =========================
+   Animations
+========================= */
+@keyframes fadeInBackground {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   Header
+========================= */
+header {
+    padding: 30px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    animation: slideUpFade 0.8s ease-out;
+}
+
+header h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* =========================
+   Containers
+========================= */
+.login-box, .dashboard {
+    width: 90%;
+    max-width: 450px;
+    margin: 60px auto;
+    padding: 40px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    
+    /* Entrance Animation */
+    animation: slideUpFade 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================
+   Inputs (Fixed Visibility)
+========================= */
+input {
+    width: 100%;
+    margin: 15px 0;
+    padding: 16px;
+    font-size: 16px;
+    color: white !important;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    outline: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+input:focus {
+    background: rgba(0, 0, 0, 0.4);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3);
+    transform: scale(1.02);
+}
+
+/* =========================
+   Buttons
+========================= */
+button {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+button:hover {
+    filter: brightness(1.2);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+button:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Login Square Icons (If using) */
+.login-square {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.login-square:hover {
+    transform: translateY(-10px) scale(1.05);
+    background: var(--glass-heavy);
+}
